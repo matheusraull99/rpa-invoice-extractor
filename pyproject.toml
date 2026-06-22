@@ -1,0 +1,41 @@
+[project]
+name = "invoice-extractor"
+version = "1.0.0"
+description = "RPA bot que lê PDFs de notas/faturas, extrai e valida campos e exporta relatório Excel."
+authors = [{ name = "Matheus Raul" }]
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.13"
+dependencies = [
+    "pypdf>=5.1.0",
+    "pydantic>=2.9.0",
+    "pydantic-settings>=2.6.0",
+    "XlsxWriter>=3.2.0",
+    "loguru>=0.7.2",
+    "reportlab>=4.2.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3.0", "ruff>=0.8.0", "openpyxl>=3.1.5"]
+
+[project.scripts]
+invoice-extractor = "invoice_extractor.main:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 90
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
+addopts = "-v"
